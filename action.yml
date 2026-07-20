@@ -1,0 +1,17 @@
+name: "Self-Hosted PR Reviewer"
+description: "Review Pull Requests using local Ollama/DeepSeek models to save SaaS costs."
+inputs:
+  github_token:
+    description: "GitHub token to post comments on the PR"
+    required: true
+  ollama_endpoint:
+    description: "URL of your self-hosted Ollama instance (e.g. http://your-server:11434)"
+    required: true
+    default: "http://localhost:11434"
+  model_name:
+    description: "Model to use for review (e.g. llama3, deepseek-coder)"
+    required: true
+    default: "deepseek-coder:6.7b"
+runs:
+  using: "docker"
+  image: "Dockerfile"
